@@ -15,8 +15,14 @@ export const PLAYER = {
   speed: 360, // px per second, left / right
   launchSpeed: 470, // initial speed when gravity flips
   gravityAccel: 2900, // px/s^2 pulling toward the current surface
-  flipCooldown: 0.35, // seconds between flips
-  flipInvuln: 0.5, // seconds of invulnerability after a flip
+  flipCooldown: 0.5, // seconds between flips — must stay ABOVE flipInvuln:
+  // at 0.35s it was shorter than the invulnerability below, so mashing
+  // Space on cooldown gave permanent invulnerability (v1 long-play:
+  // a blind sweep + flip-spam pilot survived 12 waves with 0 hits).
+  flipInvuln: 0.3, // seconds of invulnerability after a flip: every flip
+  // now leaves a 0.2s exposed window, so flipping stays a risk/reward
+  // slam instead of a free shield. v2 long-play: the same blind pilot
+  // dies at wave 4–5; a competent pilot takes its first hit at wave 5–7.
   hitInvuln: 1.6, // seconds of invulnerability after taking a hit
   fireInterval: 0.38, // seconds between auto shots
   fireIntervalOverdrive: 0.18,

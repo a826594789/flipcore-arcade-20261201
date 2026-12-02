@@ -8,8 +8,14 @@ import { spawnEnemyForWave } from './waves.js';
 
 const STEP = 1 / 60;
 const MENU_SECONDS = 6;
-const PLAY_SECONDS = 13;
-const OVERDRIVE_SECONDS = 5;
+const PLAY_SECONDS = 12;
+const OVERDRIVE_SECONDS = 12;
+// Staging lengths, picked so the frozen frame has no enemy, orb or bullet
+// sitting behind the HUD text (COMBO / ENERGY / OVERDRIVE): ceiling
+// hostiles hug y≈100–115, exactly the HUD band, so most lengths leave one
+// there. Verified by scanning every length in Node with the real stageShot
+// code (enemies + player + pickups + bullets vs the HUD text rects): 12s is
+// clean for both the play and the overdrive shot.
 const OVER_LIMIT_SECONDS = 120;
 
 /** A fake input object the autopilot drives, matching input.js's shape. */
